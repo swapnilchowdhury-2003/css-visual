@@ -1,0 +1,288 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.card-full{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:12px}
+.cat{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.prop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px;gap:8px}
+.prop:last-child{margin-bottom:0}
+.pname{font-family:var(--font-mono);font-size:12px;color:var(--color-text-secondary);flex-shrink:0}
+.pval{font-family:var(--font-mono);font-size:12px;color:#185FA5;text-align:right;word-break:break-all}
+.pval.green{color:#27500A}
+.pval.amber{color:#633806}
+.pval.red{color:#791F1F}
+.preview-wrap{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px;margin-bottom:12px}
+.preview-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.preview-area{background:var(--color-background-tertiary);border-radius:8px;min-height:140px;display:flex;align-items:center;justify-content:center;padding:16px}
+.kola{width:220px;height:120px;background-color:#4A90D9;color:#fff;font-size:16px;font-weight:500;text-align:center;line-height:120px;margin:10px auto;padding:0 16px;border:2px solid #185FA5;border-radius:12px;cursor:pointer;transition:background-color 0.2s}
+.kola:hover{background-color:#185FA5}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl-btn{font-size:12px;padding:4px 10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:20px;cursor:pointer;color:var(--color-text-primary);transition:background .15s}
+.ctrl-btn:hover{background:var(--color-background-tertiary)}
+.ctrl-btn.active{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.code-out{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);white-space:pre;overflow-x:auto;margin-top:12px;line-height:1.7}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:16px 0 10px;padding-left:2px}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:4px;margin-right:4px}
+.b-class{background:#E6F1FB;color:#0C447C}
+.b-id{background:#EAF3DE;color:#27500A}
+.b-tag{background:#FAEEDA;color:#633806}
+.b-pseudo{background:#EEEDFE;color:#3C3489}
+.b-combo{background:#FAECE7;color:#712B13}
+.priority-bar{display:flex;gap:4px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.pri-item{font-family:var(--font-mono);font-size:11px;padding:3px 8px;border-radius:4px;font-weight:500}
+.arrow{font-size:11px;color:var(--color-text-secondary)}
+</style>
+<div class="wrap">
+
+<div class="preview-wrap">
+  <div class="preview-label">Live preview — .kola</div>
+  <div class="preview-area" id="preview-area">
+    <div class="kola" id="live-kola">আমি .kola div</div>
+  </div>
+  <div class="controls">
+    <button class="ctrl-btn active" onclick="setStyle('default',this)">Default</button>
+    <button class="ctrl-btn" onclick="setStyle('rounded',this)">গোল কোণ</button>
+    <button class="ctrl-btn" onclick="setStyle('shadow',this)">Shadow</button>
+    <button class="ctrl-btn" onclick="setStyle('flex',this)">Flexbox center</button>
+    <button class="ctrl-btn" onclick="setStyle('border-only',this)">শুধু border</button>
+    <button class="ctrl-btn" onclick="setStyle('full',this)">Full width</button>
+  </div>
+  <div class="code-out" id="code-out">.kola {
+  width: 220px;
+  height: 120px;
+  background-color: #4A90D9;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 120px;
+  margin: 10px auto;
+  padding: 0 16px;
+  border: 2px solid #185FA5;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}</div>
+</div>
+
+<div class="sec-title">Selector Syntax</div>
+<div class="grid">
+  <div class="card">
+    <div class="cat">Basic Selectors</div>
+    <div class="prop"><span class="pname"><span class="badge b-class">.kola</span></span><span class="pval">class="kola"</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-id">#header</span></span><span class="pval">id="header"</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-tag">p</span></span><span class="pval">সব &lt;p&gt; tag</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-tag">div.kola</span></span><span class="pval">div + class একসাথে</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-class">.kola.active</span></span><span class="pval">দুটো class একই element</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-class">.kola, .mango</span></span><span class="pval">দুটোতে একই style</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">Combining Selectors</div>
+    <div class="prop"><span class="pname"><span class="badge b-combo">div p</span></span><span class="pval">div-এর ভেতর যেকোনো p</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-combo">div > p</span></span><span class="pval">শুধু direct child p</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-combo">div + p</span></span><span class="pval">ঠিক পরের p (sibling)</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-combo">div ~ p</span></span><span class="pval">পরের সব p (sibling)</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">Pseudo-class (State)</div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:hover</span></span><span class="pval">mouse উপরে</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:focus</span></span><span class="pval">click/tab focus</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:active</span></span><span class="pval">click চলাকালীন</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:first-child</span></span><span class="pval">প্রথম child</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:nth-child(2)</span></span><span class="pval">নির্দিষ্ট position</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola:not(.active)</span></span><span class="pval">.active ছাড়া বাকি সব</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">Pseudo-element</div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola::before</span></span><span class="pval">div-এর আগে insert</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">.kola::after</span></span><span class="pval">div-এর পরে insert</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">::placeholder</span></span><span class="pval">input placeholder</span></div>
+    <div class="prop"><span class="pname"><span class="badge b-pseudo">::selection</span></span><span class="pval">selected text style</span></div>
+  </div>
+</div>
+
+<div class="card-full">
+  <div class="cat">Priority — কোনটা জিতবে (Specificity)</div>
+  <div class="priority-bar">
+    <span class="pri-item" style="background:#FCEBEB;color:#791F1F">!important</span>
+    <span class="arrow">›</span>
+    <span class="pri-item" style="background:#FAEEDA;color:#633806">inline style</span>
+    <span class="arrow">›</span>
+    <span class="pri-item" style="background:#EAF3DE;color:#27500A">#id</span>
+    <span class="arrow">›</span>
+    <span class="pri-item" style="background:#E6F1FB;color:#0C447C">.class</span>
+    <span class="arrow">›</span>
+    <span class="pri-item" style="background:#EEEDFE;color:#3C3489">tag</span>
+  </div>
+  <div style="margin-top:10px">
+    <div class="prop"><span class="pname">!important</span><span class="pval red">সব override করে — avoid করা ভালো</span></div>
+    <div class="prop"><span class="pname">inline style="..."</span><span class="pval">HTML-এ সরাসরি লেখা</span></div>
+    <div class="prop"><span class="pname">#id</span><span class="pval amber">সবচেয়ে strong selector</span></div>
+    <div class="prop"><span class="pname">.class</span><span class="pval">সাধারণত এটাই ব্যবহার করো</span></div>
+    <div class="prop"><span class="pname">tag (p, div)</span><span class="pval">সবচেয়ে weak</span></div>
+  </div>
+</div>
+
+<div class="sec-title">Properties</div>
+<div class="grid">
+  <div class="card">
+    <div class="cat">আকার (Size)</div>
+    <div class="prop"><span class="pname">width</span><span class="pval">200px / 50% / auto</span></div>
+    <div class="prop"><span class="pname">height</span><span class="pval">100px / auto</span></div>
+    <div class="prop"><span class="pname">max-width</span><span class="pval">600px</span></div>
+    <div class="prop"><span class="pname">min-height</span><span class="pval">80px</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">রঙ (Color)</div>
+    <div class="prop"><span class="pname">background-color</span><span class="pval">red / #fff / rgb()</span></div>
+    <div class="prop"><span class="pname">color</span><span class="pval">টেক্সটের রঙ</span></div>
+    <div class="prop"><span class="pname">opacity</span><span class="pval">0 থেকে 1</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">ফাঁকা জায়গা (Spacing)</div>
+    <div class="prop"><span class="pname">padding</span><span class="pval">ভেতরের ফাঁকা</span></div>
+    <div class="prop"><span class="pname">margin</span><span class="pval">বাইরের ফাঁকা</span></div>
+    <div class="prop"><span class="pname">margin: 0 auto</span><span class="pval">মাঝখানে আনো</span></div>
+    <div class="prop"><span class="pname">padding: 10px 20px</span><span class="pval">উপর-নিচ বাম-ডান</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">বর্ডার (Border)</div>
+    <div class="prop"><span class="pname">border</span><span class="pval">2px solid red</span></div>
+    <div class="prop"><span class="pname">border-radius</span><span class="pval">8px / 50%</span></div>
+    <div class="prop"><span class="pname">border-top</span><span class="pval">শুধু উপরে</span></div>
+    <div class="prop"><span class="pname">outline</span><span class="pval">border-এর বাইরে</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">টেক্সট (Text)</div>
+    <div class="prop"><span class="pname">font-size</span><span class="pval">16px / 1.2rem</span></div>
+    <div class="prop"><span class="pname">font-weight</span><span class="pval">400 / 700 / bold</span></div>
+    <div class="prop"><span class="pname">text-align</span><span class="pval">left/center/right</span></div>
+    <div class="prop"><span class="pname">line-height</span><span class="pval">1.5 / 24px</span></div>
+    <div class="prop"><span class="pname">letter-spacing</span><span class="pval">0.05em</span></div>
+  </div>
+  <div class="card">
+    <div class="cat">অবস্থান (Position)</div>
+    <div class="prop"><span class="pname">position</span><span class="pval">static/relative/absolute</span></div>
+    <div class="prop"><span class="pname">top / left</span><span class="pval">offset (relative/abs)</span></div>
+    <div class="prop"><span class="pname">display</span><span class="pval">block/flex/grid/none</span></div>
+    <div class="prop"><span class="pname">z-index</span><span class="pval">layer উপর-নিচ</span></div>
+  </div>
+</div>
+
+<div class="card-full">
+  <div class="cat">Flexbox দিয়ে ভেতরের কন্টেন্ট সাজানো</div>
+  <div class="prop"><span class="pname">display: flex</span><span class="pval">flex চালু করো</span></div>
+  <div class="prop"><span class="pname">justify-content</span><span class="pval">center / space-between / flex-end</span></div>
+  <div class="prop"><span class="pname">align-items</span><span class="pval">center / flex-start / stretch</span></div>
+  <div class="prop"><span class="pname">gap</span><span class="pval">child-দের মধ্যে ফাঁকা</span></div>
+  <div class="prop"><span class="pname">flex-direction</span><span class="pval">row / column</span></div>
+</div>
+
+<div class="card-full">
+  <div class="cat">Effect ও Animation</div>
+  <div class="prop"><span class="pname">box-shadow</span><span class="pval">2px 4px 10px rgba(0,0,0,0.2)</span></div>
+  <div class="prop"><span class="pname">cursor</span><span class="pval">pointer / default / not-allowed</span></div>
+  <div class="prop"><span class="pname">transition</span><span class="pval">all 0.3s ease</span></div>
+  <div class="prop"><span class="pname">overflow</span><span class="pval">hidden / scroll / auto</span></div>
+  <div class="prop"><span class="pname">transform</span><span class="pval">scale(1.05) / rotate(5deg)</span></div>
+</div>
+
+</div>
+<script>
+const styles={
+  default:{width:'220px',height:'120px',backgroundColor:'#4A90D9',color:'#fff',fontSize:'16px',fontWeight:'500',textAlign:'center',lineHeight:'120px',margin:'10px auto',padding:'0 16px',border:'2px solid #185FA5',borderRadius:'12px',cursor:'pointer',transition:'background-color 0.2s',boxShadow:'',display:'',alignItems:'',justifyContent:'',flexDirection:''},
+  rounded:{width:'180px',height:'180px',backgroundColor:'#1D9E75',color:'#fff',fontSize:'15px',fontWeight:'500',textAlign:'center',lineHeight:'180px',margin:'10px auto',padding:'0',border:'none',borderRadius:'50%',cursor:'pointer',transition:'',boxShadow:'',display:'',alignItems:'',justifyContent:'',flexDirection:''},
+  shadow:{width:'240px',height:'100px',backgroundColor:'#fff',color:'#185FA5',fontSize:'15px',fontWeight:'500',textAlign:'center',lineHeight:'100px',margin:'10px auto',padding:'0 20px',border:'0.5px solid #B5D4F4',borderRadius:'12px',cursor:'pointer',transition:'box-shadow 0.2s',boxShadow:'0 4px 16px rgba(24,95,165,0.15)',display:'',alignItems:'',justifyContent:'',flexDirection:''},
+  flex:{width:'260px',height:'100px',backgroundColor:'#534AB7',color:'#fff',fontSize:'15px',fontWeight:'500',textAlign:'center',lineHeight:'1.4',margin:'10px auto',padding:'0 20px',border:'none',borderRadius:'10px',cursor:'pointer',transition:'',boxShadow:'',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column'},
+  'border-only':{width:'220px',height:'100px',backgroundColor:'transparent',color:'#185FA5',fontSize:'15px',fontWeight:'500',textAlign:'center',lineHeight:'100px',margin:'10px auto',padding:'0 16px',border:'2px solid #185FA5',borderRadius:'8px',cursor:'pointer',transition:'',boxShadow:'',display:'',alignItems:'',justifyContent:'',flexDirection:''},
+  full:{width:'100%',height:'80px',backgroundColor:'#BA7517',color:'#fff',fontSize:'15px',fontWeight:'500',textAlign:'center',lineHeight:'80px',margin:'10px 0',padding:'0 16px',border:'none',borderRadius:'8px',cursor:'pointer',transition:'',boxShadow:'',display:'',alignItems:'',justifyContent:'',flexDirection:''}
+};
+const codeMap={
+  default:`.kola {
+  width: 220px;
+  height: 120px;
+  background-color: #4A90D9;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 120px;
+  margin: 10px auto;
+  padding: 0 16px;
+  border: 2px solid #185FA5;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}`,
+  rounded:`.kola {
+  width: 180px;
+  height: 180px;
+  background-color: #1D9E75;
+  color: #ffffff;
+  text-align: center;
+  line-height: 180px;
+  margin: 10px auto;
+  border-radius: 50%;
+  cursor: pointer;
+}`,
+  shadow:`.kola {
+  width: 240px;
+  height: 100px;
+  background-color: #ffffff;
+  color: #185FA5;
+  text-align: center;
+  line-height: 100px;
+  margin: 10px auto;
+  border: 0.5px solid #B5D4F4;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(24,95,165,0.15);
+  transition: box-shadow 0.2s;
+}`,
+  flex:`.kola {
+  width: 260px;
+  height: 100px;
+  background-color: #534AB7;
+  color: #ffffff;
+  margin: 10px auto;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}`,
+  'border-only':`.kola {
+  width: 220px;
+  height: 100px;
+  background-color: transparent;
+  color: #185FA5;
+  text-align: center;
+  line-height: 100px;
+  margin: 10px auto;
+  border: 2px solid #185FA5;
+  border-radius: 8px;
+  cursor: pointer;
+}`,
+  full:`.kola {
+  width: 100%;
+  height: 80px;
+  background-color: #BA7517;
+  color: #ffffff;
+  text-align: center;
+  line-height: 80px;
+  margin: 10px 0;
+  border-radius: 8px;
+  cursor: pointer;
+}`
+};
+function setStyle(name,btn){
+  const el=document.getElementById('live-kola');
+  const s=styles[name];
+  Object.assign(el.style,{width:s.width,height:s.height,backgroundColor:s.backgroundColor,color:s.color,fontSize:s.fontSize,fontWeight:s.fontWeight,textAlign:s.textAlign,lineHeight:s.lineHeight,margin:s.margin,padding:s.padding,border:s.border,borderRadius:s.borderRadius,cursor:s.cursor,transition:s.transition,boxShadow:s.boxShadow,display:s.display,alignItems:s.alignItems,justifyContent:s.justifyContent,flexDirection:s.flexDirection});
+  document.getElementById('code-out').textContent=codeMap[name];
+  document.querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
